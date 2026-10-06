@@ -3,7 +3,7 @@
         <div class="col-md-12 d-flex justify-content-end mt-3">
            <div class="input-group w-25 me-1">
             <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="text" class="form-control" placeholder="Search Comapny">
+            <input type="text" class="form-control" placeholder="Search Comapny" [(ngModel)]="searchText" (ngModelChange)="onFilterChangeBox()">
            </div>
             <button type="button" class="btn btn-success  text-white" (click)="openComapnyDialog()"><i class="bi bi-plus"></i>Add Comapny</button>
         </div>
@@ -13,6 +13,11 @@
      <ag-grid-angular
         [rowData]="rowData"
         [columnDefs]="columnDefs"
+        [modules]="modules"
+        [enableCellTextSelection]=true
+        [pagination]=true
+        [paginationPageSize]="10"
+        (gridReady)="onGridReady1($event)"
         style="width: 100%; height: 500px;">
     </ag-grid-angular>
 </div>

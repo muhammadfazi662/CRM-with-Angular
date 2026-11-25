@@ -1,6 +1,8 @@
 <div class="container m-0">
 
-    <h2 mat-dialog-title>Add Company</h2>
+    <h2 mat-dialog-title>
+        {{data ? 'Edit Company' : 'Add Company'}}
+    </h2>
 
 
     <mat-dialog-content>
@@ -14,7 +16,7 @@
                         Company Name
                     </label>
 
-                    <input type="text" class="form-control" placeholder="Enter Company Name" id="cname">
+                    <input type="text" class="form-control" placeholder="Enter Company Name" id="cname" name="companyName" [(ngModel)]="company.companyName">
 
                 </div>
 
@@ -25,12 +27,12 @@
                         Select Company Type
                     </label>
 
-                    <select class="form-select" id="companyType">
+                    <select class="form-select" id="companyType" name="companyType" [(ngModel)]="company.companyType">
 
                         <option selected>Choose...</option>
-                        <option value="1">Pesticide</option>
-                        <option value="2">Fertilizer</option>
-                        <option value="3">Seed</option>
+                        <option value="Pesticide">Pesticide</option>
+                        <option value="Fertilizer">Fertilizer</option>
+                        <option value="Seed">Seed</option>
 
                     </select>
 
@@ -48,7 +50,7 @@
                         Company No
                     </label>
 
-                    <input type="number" class="form-control" placeholder="Enter Company Number" id="companyNo">
+                    <input type="tel" class="form-control" placeholder="Enter Company Number" id="companyNo" name="companyContact" [(ngModel)]="company.companyContact">
 
                 </div>
 
@@ -59,7 +61,7 @@
                         Company Address
                     </label>
 
-                    <input type="text" class="form-control" placeholder="Enter Company Address" id="companyAddress">
+                    <input type="text" class="form-control" placeholder="Enter Company Address" id="companyAddress" name="address" [(ngModel)]="company.address">
 
                 </div>
 
@@ -73,7 +75,7 @@
                         Company Sale Officer Name
                     </label>
 
-                    <input type="number" class="form-control" placeholder="Enter SaleOfficer Name" id="companysaleOfficer">
+                    <input type="text" class="form-control" placeholder="Enter SaleOfficer Name" id="companysaleOfficer" name="saleOfficerName" [(ngModel)]="company.saleOfficerName">
 
                 </div>
 
@@ -84,7 +86,7 @@
                         SaleOfficer No
                     </label>
 
-                    <input type="text" class="form-control" placeholder="Enter SaleOfficer No" id="SalesofficerNo">
+                    <input type="tel" class="form-control" placeholder="Enter SaleOfficer No" id="SalesofficerNo" name="saleOfficerContact" [(ngModel)] = "company.saleOfficerContact">
 
                 </div>
 
@@ -103,9 +105,9 @@
 
             </button>
 
-            <button type="button" class="btn btn-success ms-2">
+            <button type="button" class="btn btn-success ms-2" (click)="saveCompany()">
 
-                Save
+                {{data ? 'Update':'Save'}}
 
             </button>
 

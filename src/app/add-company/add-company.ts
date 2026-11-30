@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import {MatDialogModule,MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
 import { CompanyService } from '../services/company.service';
 import { Company } from '../pages/company/company';
+import { NgForm } from '@angular/forms';
 @Component({
   selector: 'app-add-company',
   standalone:true,

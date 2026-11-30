@@ -6,7 +6,7 @@
 
 
     <mat-dialog-content>
-        <form>
+        <form #companyForm="ngForm">
             <!-- Row 1 -->
             <div class="row">
 
@@ -16,7 +16,18 @@
                         Company Name
                     </label>
 
-                    <input type="text" class="form-control" placeholder="Enter Company Name" id="cname" name="companyName" [(ngModel)]="company.companyName">
+                    <input type="text" class="form-control" placeholder="Enter Company Name" id="cname"
+                        name="companyName" [(ngModel)]="company.companyName" required minlength="3" maxlength="50"
+                        #companyName="ngModel" pattern="[a-zA-Z ]+">
+                    @if(companyName.touched && companyName.hasError("required")){
+                    <small class="text-danger">Company name is required</small><br>
+                    }
+                    @else if (companyName.touched && companyName.hasError("minlength")) {
+                    <small class="text-danger">Minimum 3 chreacters required</small>
+                    }
+                    @else if (companyName.touched && companyName.hasError("pattern")) {
+                    <small class="text-danger">Numbers and special chracters are not allowed</small>
+                    }
 
                 </div>
 
@@ -27,14 +38,18 @@
                         Select Company Type
                     </label>
 
-                    <select class="form-select" id="companyType" name="companyType" [(ngModel)]="company.companyType">
+                    <select class="form-select" id="companyType" name="companyType" [(ngModel)]="company.companyType"
+                        #companyType="ngModel" required>
 
-                        <option selected>Choose...</option>
+                        <option value="" disabled>Choose...</option>
                         <option value="Pesticide">Pesticide</option>
                         <option value="Fertilizer">Fertilizer</option>
                         <option value="Seed">Seed</option>
 
                     </select>
+                    @if(companyType.touched && companyType.invalid){
+                    <small class="text-danger">Please select a company</small>
+                    }
 
                 </div>
 
@@ -50,7 +65,16 @@
                         Company No
                     </label>
 
-                    <input type="tel" class="form-control" placeholder="Enter Company Number" id="companyNo" name="companyContact" [(ngModel)]="company.companyContact">
+                    <input type="tel" class="form-control" placeholder="Enter Company Number" id="companyNo"
+                        name="companyContact" [(ngModel)]="company.companyContact" #companyNo="ngModel" required
+                        minlength="11" maxlength="11" pattern="[0-9]{11}">
+                    @if (companyNo.touched && companyNo.hasError("required")) {
+                    <small class="text-danger">Comapny Number is Required</small>
+                    }@else if (companyNo.touched && companyNo.hasError("minlength")){
+                    <small class="text-danger">Minimum 11 numbers required</small>
+                    }@else if(companyNo.touched && companyNo.hasError("pattern")){
+                    <small class="text-danger">Only numbers are allowed</small>
+                    }
 
                 </div>
 
@@ -61,12 +85,20 @@
                         Company Address
                     </label>
 
-                    <input type="text" class="form-control" placeholder="Enter Company Address" id="companyAddress" name="address" [(ngModel)]="company.address">
-
+                    <input type="text" class="form-control" placeholder="Enter Company Address" id="companyAddress"
+                        name="address" [(ngModel)]="company.address" #companyAddress="ngModel" required maxlength="40"
+                        minlength="2">
+                    @if (companyAddress.touched && companyAddress.hasError("required")){
+                    <small class="text-danger">Company address is required</small>
+                    }@else if(companyAddress.touched && companyAddress.hasError("minlength")){
+                    <small class="text-danger">Address must be required of length 2 </small>
+                    }@else if (companyAddress.touched && companyAddress.hasError("maxlength")) {
+                    <small class="text-danger">Maximum length of address is 40</small>
+                    }
                 </div>
 
             </div>
-             <!-- Row 3 -->
+            <!-- Row 3 -->
             <div class="row mt-3">
 
                 <div class="col-sm-12 mb-3 col-md-6 mb-md-0">
@@ -75,8 +107,18 @@
                         Company Sale Officer Name
                     </label>
 
-                    <input type="text" class="form-control" placeholder="Enter SaleOfficer Name" id="companysaleOfficer" name="saleOfficerName" [(ngModel)]="company.saleOfficerName">
-
+                    <input type="text" class="form-control" placeholder="Enter SaleOfficer Name" id="companysaleOfficer"
+                        name="saleOfficerName" [(ngModel)]="company.saleOfficerName" #saleOfficerName="ngModel" required
+                        minlength="3" maxlength="50" pattern="[a-zA-Z ]+">
+                    @if(saleOfficerName.touched && saleOfficerName.hasError("required")){
+                    <small class="text-danger">SaleOfficer name is required</small><br>
+                    }
+                    @else if (saleOfficerName.touched && saleOfficerName.hasError("minlength")) {
+                    <small class="text-danger">Name must contain at least 3 characters</small>
+                    }
+                    @else if (saleOfficerName.touched && saleOfficerName.hasError("pattern")) {
+                    <small class="text-danger">Numbers and special characters are not allowed</small>
+                    }
                 </div>
 
 
@@ -86,7 +128,16 @@
                         SaleOfficer No
                     </label>
 
-                    <input type="tel" class="form-control" placeholder="Enter SaleOfficer No" id="SalesofficerNo" name="saleOfficerContact" [(ngModel)] = "company.saleOfficerContact">
+                    <input type="tel" class="form-control" placeholder="Enter SaleOfficer No" id="SalesofficerNo"
+                        name="saleOfficerContact" [(ngModel)]="company.saleOfficerContact" #saleOfficerNo="ngModel"
+                        required minlength="11" maxlength="11" pattern="[0-9]{11}">
+                    @if (saleOfficerNo.touched && saleOfficerNo.hasError("required")) {
+                    <small class="text-danger">SaleOfficer Number is Required</small>
+                    }@else if (saleOfficerNo.touched && saleOfficerNo.hasError("minlength")){
+                    <small class="text-danger">Minimum 11 numbers required</small>
+                    }@else if(saleOfficerNo.touched && saleOfficerNo.hasError("pattern")){
+                    <small class="text-danger">Only numbers are allowed</small>
+                    }
 
                 </div>
 
@@ -105,7 +156,7 @@
 
             </button>
 
-            <button type="button" class="btn btn-success ms-2" (click)="saveCompany()">
+            <button type="button" class="btn btn-success ms-2" (click)="saveCompany()" [disabled]="companyForm.invalid">
 
                 {{data ? 'Update':'Save'}}
 

@@ -1,5 +1,5 @@
 .left-sidebar{
-    background-color: #142a20;
+    background-color: #2812cf;
     padding-top: 22px;
     padding-bottom: 16px;
     padding-left: 0;
@@ -8,7 +8,7 @@
     height: 100vh;
 }
 button.dropdown-item {
-     background-color: #142a20;
+     background-color: #184cb3;
     color: white;
 }
 a{

@@ -1,9 +1,96 @@
 import { Component } from '@angular/core';
+import { AgGridAngular } from 'ag-grid-angular';
+import { ColDef, AllCommunityModule,ModuleRegistry } from 'ag-grid-community';
 
+
+ModuleRegistry.registerModules([
+  AllCommunityModule
+]);
 @Component({
   selector: 'app-customer',
-  imports: [],
+  imports: [AgGridAngular],
   templateUrl: './customer.html',
   styleUrl: './customer.css',
 })
-export class Customer {}
+export class Customer {
+  columnDefs:ColDef[] = [
+    {field:"id",headerName:"ID"},
+    {field:"customerName",headerName:"Customer Name"},
+    {field:"customerContact",headerName:"Contact"},
+    {field:"customerAddress",headerName:"Address"}
+  ]
+ rowdata = [
+  {
+    id: 1,
+    customerName: 'Ali',
+    customerContact: '03001234567',
+    customerAddress: 'Faisalabad'
+  },
+  {
+    id: 2,
+    customerName: 'Ahmed',
+    customerContact: '03111234567',
+    customerAddress: 'Lahore'
+  },
+  {
+    id: 3,
+    customerName: 'Usman',
+    customerContact: '03021234567',
+    customerAddress: 'Karachi'
+  },
+  {
+    id: 4,
+    customerName: 'Hassan',
+    customerContact: '03031234567',
+    customerAddress: 'Islamabad'
+  },
+  {
+    id: 5,
+    customerName: 'Bilal',
+    customerContact: '03041234567',
+    customerAddress: 'Multan'
+  },
+  {
+    id: 6,
+    customerName: 'Hamza',
+    customerContact: '03051234567',
+    customerAddress: 'Faisalabad'
+  },
+  {
+    id: 7,
+    customerName: 'Usama',
+    customerContact: '03061234567',
+    customerAddress: 'Lahore'
+  },
+  {
+    id: 8,
+    customerName: 'Zain',
+    customerContact: '03071234567',
+    customerAddress: 'Karachi'
+  },
+  {
+    id: 9,
+    customerName: 'Saad',
+    customerContact: '03081234567',
+    customerAddress: 'Multan'
+  },
+  {
+    id: 10,
+    customerName: 'Ahsan',
+    customerContact: '03091234567',
+    customerAddress: 'Islamabad'
+  },
+  {
+    id: 11,
+    customerName: 'Umar',
+    customerContact: '03101234567',
+    customerAddress: 'Faisalabad'
+  },
+  {
+    id: 12,
+    customerName: 'Daniyal',
+    customerContact: '03121234567',
+    customerAddress: 'Lahore'
+  }
+];
+}

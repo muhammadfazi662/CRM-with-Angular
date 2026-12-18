@@ -11,7 +11,7 @@ import { ComapnyForm } from '../comapny-form/comapny-form';
 import { SeedForm } from '../seed-form/seed-form';
 @Component({
   selector: 'app-sidebar',
-  imports: [Pesticide,Seed,Phtostate,Dashboard,Home,RouterLink,RouterOutlet,Company,ComapnyForm,SeedForm],
+  imports: [Pesticide,Seed,Phtostate,Dashboard,Home,RouterLink,RouterOutlet,Company,ComapnyForm],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css',
 })

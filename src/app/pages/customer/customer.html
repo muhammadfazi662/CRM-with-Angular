@@ -3,7 +3,7 @@
         <div class="col-md-12 d-flex justify-content-end mt-3">
            <div class="input-group w-25 me-1">
             <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="text" class="form-control" placeholder="Search Customer">
+            <input type="text" class="form-control" placeholder="Search Customer" (input)="onSearch($event)">
            </div>
             <button type="button" class="btn btn-success  text-white" ><i class="bi bi-plus"></i>Add Customer</button>
         </div>
@@ -17,5 +17,8 @@
    [columnDefs]="columnDefs"
    [pagination]="true" 
    [paginationPageSize]="10" 
-   [paginationPageSizeSelector]="[5,10,20,50]"></ag-grid-angular>
+   [paginationPageSizeSelector]="[5,10,20,50]" 
+   [quickFilterText]="searchText"
+   (gridReady)="ongridReady($event)"
+   ></ag-grid-angular>
 </div>

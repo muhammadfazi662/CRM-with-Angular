@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
-import { ColDef, AllCommunityModule,ModuleRegistry } from 'ag-grid-community';
+import { ColDef, AllCommunityModule,ModuleRegistry,GridApi,GridReadyEvent } from 'ag-grid-community';
+
 
 
 ModuleRegistry.registerModules([
@@ -13,6 +14,16 @@ ModuleRegistry.registerModules([
   styleUrl: './customer.css',
 })
 export class Customer {
+  private gridApi!:GridApi;
+  searchText = "";
+  onSearch(event:Event){
+    const value = (event.target as HTMLInputElement).value;
+    this.searchText = value;
+  }
+  ongridReady(params:GridReadyEvent){
+    this.gridApi = params.api;
+  }
+  
   columnDefs:ColDef[] = [
     {field:"id",headerName:"ID"},
     {field:"customerName",headerName:"Customer Name"},

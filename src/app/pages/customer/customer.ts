@@ -1,6 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
 import { ColDef, AllCommunityModule,ModuleRegistry,GridApi,GridReadyEvent } from 'ag-grid-community';
+import { CustomerForm } from '../../customer-form/customer-form';
+import { MatDialog } from '@angular/material/dialog';
+
 
 
 
@@ -104,4 +107,12 @@ export class Customer {
     customerAddress: 'Lahore'
   }
 ];
+private dialog = inject(MatDialog);
+openCustomerForm(){
+  const customerFormDialog = this.dialog.open(CustomerForm,{
+    width:'90%',
+    panelClass:'customer-form'
+  });
+  customerFormDialog.afterClosed();
+}
 }

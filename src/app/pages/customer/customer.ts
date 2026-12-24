@@ -31,7 +31,11 @@ export class Customer {
     {field:"id",headerName:"ID"},
     {field:"customerName",headerName:"Customer Name"},
     {field:"customerContact",headerName:"Contact"},
-    {field:"customerAddress",headerName:"Address"}
+    {field:"customerAddress",headerName:"Address"},
+    {field:"Actions",headerName:"Actions",cellRenderer:() =>{
+      return `   <button class="btn btn-sm btn-primary me-2"><i class="bi bi-pencil"></i> Edit </button>
+        <button class="btn btn-sm btn-danger"> <i class="bi bi-trash-fill me-1"></i>Delete</button>`
+    }}
   ]
  rowdata = [
   {
@@ -110,7 +114,7 @@ export class Customer {
 private dialog = inject(MatDialog);
 openCustomerForm(){
   const customerFormDialog = this.dialog.open(CustomerForm,{
-    width:'90%',
+    width:'30%',
     panelClass:'customer-form'
   });
   customerFormDialog.afterClosed();
